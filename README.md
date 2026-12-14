@@ -48,7 +48,7 @@ Rebuild after editing content. The website and presentation read the same object
 
 ## Reference assets
 
-The supplied 13-page original PDF is flattened: every page is one raster image with no selectable text or independently extractable product screenshots. Twenty screen regions were extracted at high resolution: fifteen gallery screens plus the five original description-page screens. Description-page phone images retain the original source page edge; any clipping already present in the source is preserved. The site does not use full original pages as backgrounds. Reference copy was reviewed visually. turLister's documented stack includes Ionic, Angular, TypeScript, REST APIs, and MVC. Other stacks, personal roles, metrics, and project links have not been invented. The original PDF and external source folders are not required to build this repository.
+The supplied 13-page original PDF is flattened: every page is one raster image with no selectable text or independently extractable product screenshots. Twenty screen regions were extracted at high resolution: fifteen gallery screens plus the five original description-page screens. The five description-page phone images preserve the original screenshot pixels and include a reconstructed strip along the bottom to finish the phone frames. The site does not use full original pages as backgrounds. Reference copy was reviewed visually. turLister's documented stack includes Ionic, Angular, TypeScript, REST APIs, and MVC. Other stacks, personal roles, metrics, and project links have not been invented. The original PDF and external source folders are not required to build this repository.
 
 ## Design and implementation
 
