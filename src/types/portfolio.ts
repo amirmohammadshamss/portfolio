@@ -27,7 +27,6 @@ export interface Project {
   logoImage?: string;
   coverImage: Screenshot;
   screenshots: Screenshot[];
-  links?: { demo?: string; github?: string; website?: string };
   featured: boolean;
   status: "published" | "archived" | "hidden";
   includeInPdf: boolean;
