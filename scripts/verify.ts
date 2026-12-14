@@ -17,7 +17,11 @@ try {
   assert.equal(await page.locator('h1').count() + await page.locator('.pdf-page').count()>0,true);
   const links=await page.locator('a[href]').evaluateAll(elements=>elements.map(e=>(e as HTMLAnchorElement).href));
   for(const link of new Set(links.filter(l=>l.startsWith(origin)))) {const response=await page.request.get(link);assert.equal(response.status(),200,link);}
-  if(route.startsWith('/projects/')){await page.getByRole('button',{name:/View full resolution/}).first().click();await page.locator('dialog').waitFor({state:'visible'});await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);}
+  if(route==='/' || route.startsWith('/projects/')){
+   const gallery=page.locator('.screenshot-grid');
+   assert.ok(await gallery.locator('figure img').count()>0,route);
+   assert.equal(await gallery.locator('a, button').count(),0,route);
+  }
  }
  for(const width of [390,768,1440]){
   await page.setViewportSize({width,height:1000});await page.goto(url+'/',{waitUntil:'networkidle'});
@@ -39,5 +43,5 @@ try {
  const home=await page.request.get(url+'/');const homeHtml=normalize(await home.text());
  for(const paragraph of [...referenceIntroduction,...pdfProjects.flatMap(p=>p.referenceParagraphs??[])]){assert.ok(pdfText.includes(normalize(paragraph)),`Missing PDF paragraph: ${paragraph}`);}
  assert.ok(!homeHtml.includes('Read the original screen text'));assert.ok(homeHtml.includes('FinTech product'));
- assert.equal(errors.length,0,errors.join('\n'));console.log(`Verified ${visibleProjects.length} case studies, links, images, gallery keyboard controls, three viewport widths, download link, and ${pdf.getPageCount()} searchable PDF pages.`);
+ assert.equal(errors.length,0,errors.join('\n'));console.log(`Verified ${visibleProjects.length} case studies, links, screenshot galleries, three viewport widths, download link, and ${pdf.getPageCount()} searchable PDF pages.`);
 }finally{await browser.close();server.close();}
