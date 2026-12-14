@@ -5,6 +5,7 @@ import { PDFDocument } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { serveStatic } from './static-server';
 import { referenceIntroduction } from '../src/data/reference-content';
+import { profile } from '../src/data/profile';
 import { visibleProjects, pdfProjects } from '../src/data/projects';
 const {server,url,origin}=await serveStatic();const browser=await chromium.launch();
 try {
@@ -36,7 +37,11 @@ try {
  const bytes=await readFile('out/portfolio.pdf');assert.deepEqual(await readFile('public/portfolio.pdf'),bytes);const pdf=await PDFDocument.load(bytes);assert.equal(pdf.getPageCount(),3+pdfProjects.reduce((n,p)=>n+(p.pdfLayout==='extended'?2:1),0));
  for(const p of pdf.getPages()){assert.ok(Math.abs(p.getWidth()-1080)<1);assert.ok(Math.abs(p.getHeight()-607.5)<1);}
  const textPdf=await getDocument({data:new Uint8Array(bytes),useSystemFonts:true}).promise;
- const texts:string[]=[];for(let i=1;i<=textPdf.numPages;i++){const p=await textPdf.getPage(i);const content=await p.getTextContent();const text=content.items.map(item=>'str' in item ? item.str:'').join(' ');assert.ok(text.length>50,`Blank PDF page ${i}`);texts.push(text);}
+ const texts:string[]=[];for(let i=1;i<=textPdf.numPages;i++){const p=await textPdf.getPage(i);const content=await p.getTextContent();const text=content.items.map(item=>'str' in item ? item.str:'').join(' ');if(i<textPdf.numPages) assert.ok(text.length>50,`Blank PDF page ${i}`);texts.push(text);}
+ const closingText=texts.at(-1)?.replace(/\s+/g,' ') ?? '';
+ assert.ok(closingText.includes('Thank you') && closingText.includes(profile.name),'Missing PDF closing content');
+ assert.ok(!closingText.includes(profile.title),'Unexpected role on the closing PDF page');
+ assert.ok(!(await page.locator('.folio-thanks').innerText()).includes(profile.title),'Unexpected role in the website closing section');
  assert.ok(texts.join(' ').includes('Amir Mohammad Shams'));for(const project of pdfProjects)assert.ok(texts.join(' ').includes(project.title));
  const normalize=(value:string)=>value.normalize('NFKC').replace(/\s+/g,' ').trim();
  const pdfText=normalize(texts.join(' '));
