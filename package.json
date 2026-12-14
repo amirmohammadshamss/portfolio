@@ -13,7 +13,7 @@
     "predev": "node scripts/prepare-dev.mjs"
   },
   "dependencies": {
-    "next": "16.4.2",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "lucide-react": "1.61.0",
@@ -27,7 +27,7 @@
     "tailwindcss": "4.3.3",
     "@tailwindcss/postcss": "4.3.3",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.1",
     "playwright": "1.64.1",
     "tsx": "4.23.15",
     "pdf-lib": "1.17.1",
